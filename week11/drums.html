@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drum Kit</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.1/lib/p5.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #f4f0e7; }
+    body { overflow-x: hidden; }
+    main { width: calc(100% - 40px); max-width: 1000px; margin: 0 auto; }
+    #stage { position: relative; }
+    canvas { display: block; width: 100%; height: auto; }
+    #hit-areas { position: absolute; inset: 0; pointer-events: none; }
+    .drum-hit-area { position: absolute; border: 0; border-radius: 50%; padding: 0; background: transparent; pointer-events: auto; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .drum-hit-area:focus-visible { outline: 3px solid #a85e49; outline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="stage"><div id="instrument"></div><div id="hit-areas" role="group" aria-label="架子鼓鼓面"></div></div>
+    <button id="together" type="button" hidden></button>
+    <input id="volume" type="range" min="-30" max="0" value="-6" step="1" hidden>
+    <p id="status" aria-live="polite" hidden></p>
+    <div id="drum-controls" hidden></div>
+  </main>
+  <script src="sketch2.js"></script>
+</body>
+</html>

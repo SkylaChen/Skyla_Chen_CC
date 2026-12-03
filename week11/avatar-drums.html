@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 11 · Avatar Drums · Sketch 3</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.1/lib/p5.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+  <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; min-height: 100%; background: #f8f6fa; }
+    body { min-height: 100dvh; display: grid; place-items: center; font-family: Helvetica, Arial, sans-serif; color: #51465c; }
+    main { position: relative; width: min(1280px, calc(100vw - 24px), calc(103.2258dvh - 25px)); }
+    #instrument > canvas { display: block; width: 100% !important; height: auto !important; }
+    #hit-areas { position: absolute; inset: 0; pointer-events: none; }
+    .drum-hit-area { position: absolute; background: transparent; border: 0; border-radius: 50%; padding: 0; pointer-events: auto; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .drum-hit-area:focus-visible { outline: 3px solid #9c86b6; outline-offset: 4px; }
+    #toolbar { position: absolute; top: 10px; left: 8px; right: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; z-index: 3; }
+    #toolbar button, #close-help { font: inherit; font-size: 12px; color: #655772; border: 1px solid #ded5e5; background: #ffffffd9; border-radius: 16px; padding: 7px 11px; cursor: pointer; }
+    #toolbar button:disabled { cursor: default; opacity: .65; }
+    #toolbar button:focus-visible, #close-help:focus-visible { outline: 2px solid #9c86b6; outline-offset: 3px; }
+    #toggle-help { margin-left: auto; }
+    #avatar-load-status { position: absolute; top: 54px; left: 12px; z-index: 3; max-width: 230px; font-size: 12px; line-height: 1.5; background: #f8f6fae6; border-radius: 8px; padding: 5px 8px; pointer-events: none; }
+    #camera-preview { position: absolute; top: 58px; right: 12px; width: 23%; max-width: 240px; border: 2px solid #ded5e5; border-radius: 12px; overflow: hidden; z-index: 2; background: #eee7f3; }
+    #camera-canvas { display: block; width: 100%; height: auto; }
+    #help { position: absolute; top: 55px; right: 10px; z-index: 5; width: min(350px, calc(100% - 20px)); padding: 20px; background: #fffdfbfa; box-shadow: 0 8px 36px #56436524; border: 1px solid #e8dfed; border-radius: 16px; font-size: 13px; line-height: 1.7; }
+    #help h1 { margin: 0 0 12px; font-size: 18px; font-weight: 500; }
+    #help p { margin: 8px 0; }
+    #help dl { margin: 12px 0; display: grid; grid-template-columns: 75px 1fr; gap: 3px 8px; }
+    #help dt { font-weight: bold; }
+    #help dd { margin: 0; }
+    #close-help { margin-top: 6px; }
+    @media (max-width: 600px) {
+      #toolbar { top: 3px; gap: 4px; }
+      #toolbar button { font-size: 10px; padding: 5px 7px; }
+      #avatar-load-status { top: 38px; max-width: 160px; font-size: 10px; }
+      #camera-preview { top: 40px; right: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Avatar drummer">
+    <div id="instrument"></div>
+    <div id="hit-areas" role="group" aria-label="Playable drum pads"></div>
+    <div id="toolbar" aria-label="Avatar controls">
+      <button id="start-camera" type="button">Start camera</button>
+      <button id="toggle-preview" type="button" aria-pressed="false" title="F2">Preview</button>
+      <button id="recalibrate" type="button" title="Backspace" disabled>Calibrate</button>
+      <button id="toggle-help" type="button" aria-expanded="false" aria-controls="help" title="F1">Keys / Help</button>
+    </div>
+    <p id="avatar-load-status" role="status">Loading your avatar...</p>
+    <p id="status" aria-live="polite" hidden></p>
+    <aside id="camera-preview" aria-label="Camera preview" hidden>
+      <canvas id="camera-canvas" width="320" height="240"></canvas>
+    </aside>
+    <aside id="help" aria-label="Keyboard controls" hidden>
+      <h1>Your avatar. Your rhythm.</h1>
+      <p>Play with your keyboard or click the drums. Multiple drums can sound together.</p>
+      <dl>
+        <dt>Space</dt><dd>Kick</dd>
+        <dt>S / C</dt><dd>Snare / Rim</dd>
+        <dt>D / E / R</dt><dd>Closed / Open / Pedal hi-hat</dd>
+        <dt>F / G / H</dt><dd>High / Mid / Floor tom</dd>
+        <dt>Q / U</dt><dd>Left / Right crash</dd>
+        <dt>J / K</dt><dd>Ride / Bell</dd>
+      </dl>
+      <p>Start the camera, relax your face briefly, then move, blink or talk to control your avatar.</p>
+      <p>Point upward to raise the microphone. Open your palm to put it away.</p>
+      <p><strong>Backspace</strong> recalibrates your face.<br><strong>F2</strong> toggles the camera preview.<br><strong>F1</strong> toggles these instructions.</p>
+      <p>Seven rainbow waves at the bottom react to your drums and the actual audio output: broad pulses for low drums, sharper ripples for snare and cymbals.</p>
+      <button id="close-help" type="button">Close</button>
+    </aside>
+  </main>
+  <script src="sketch3.js"></script>
+</body>
+</html>
