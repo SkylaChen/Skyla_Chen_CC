@@ -1,23 +1,166 @@
+<!doctype html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Coding — Skyla Chen</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171b23;--sub:#535c68;--rule:#cdd1d6;--blue:#254ec5}
+body{margin:0;background:#fafaf8;color:var(--ink);font:16px/1.65 "Helvetica Neue",Arial,"PingFang SC",sans-serif}
+main{width:min(1140px,89%);margin:auto}
+a,button{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--blue)}
+button{font:inherit;background:none;border:0;cursor:pointer;padding:0}
+header,nav,footer,figcaption,.title{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:23px 0;border-bottom:1px solid var(--ink);font-size:14px}
+nav{gap:26px}
+.brand{font-weight:600;display:flex;align-items:center;gap:10px}
+.label,figcaption,footer,.num{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.055em}
+.label,.num{color:var(--blue)}
+.title{align-items:end;margin:clamp(42px,6vw,80px) 0 32px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:500 clamp(54px,8.4vw,112px)/1.05 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em;margin:12px 0 14px}
+
+canvas{display:block;width:100%;height:clamp(190px,24vw,315px);background:#03050a}
+figcaption{color:var(--sub);font-size:11px;margin:10px 0 38px}
+section{display:grid;grid-template-columns:26% minmax(0,1fr);border-top:1px solid var(--ink);padding:22px 0 65px;scroll-margin-top:14px}
+h2{font-size:26px;font-weight:500;letter-spacing:-.04em;line-height:1.25}
+ol{list-style:none;padding:0;margin:0}
+li+li{border-top:1px solid var(--rule)}
+.entry{display:grid;grid-template-columns:18% 1fr auto 24px;gap:16px;align-items:center;min-height:66px;padding:14px 0}
+li:first-child .entry{padding-top:0;min-height:52px}
+.num{text-transform:uppercase}
+.work{font-size:19px;letter-spacing:-.02em;line-height:1.4}
+.tool{font:12px ui-monospace,Menlo,monospace;color:var(--sub)}
+.arrow{text-align:right;font-size:20px}
+footer{padding:22px 0 36px;border-top:1px solid var(--ink);color:var(--sub)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:760px){
+section{display:block;padding-bottom:38px}
+h2{margin-bottom:30px}
+nav{gap:16px}
+.entry{grid-template-columns:75px 1fr 20px;gap:10px}
+.tool{display:none}
+.work{font-size:17px}
+h1{font-size:clamp(36px,11vw,74px)}
+figcaption{letter-spacing:0;font-size:10px}
+header{flex-wrap:wrap;gap:10px}
+}
+</style>
 </head>
-
 <body>
-    
-    <h1> Skyla's Creative Coding Homepage
+<main id="top">
+<header>
+<a class="brand" href="#top">Skyla Chen</a>
+<nav><a href="#work" data-zh="作品目录">Project index</a><button id="language" data-zh="English">中文</button></nav>
+</header>
+<div class="title">
+<div><div class="label">COURSE ARCHIVE &nbsp; / &nbsp; 2026</div>
+<h1>Creative Coding</h1>
+</div>
+</div>
+<figure>
+<canvas id="plate" role="img" aria-label="A spiral galaxy drawn with points of light"></canvas>
+<figcaption><span data-zh="图 01　生成式星系习作">Fig. 01　Generative galaxy study</span><span>Canvas 2D</span></figcaption>
+</figure>
+<section id="work">
+<h2 data-zh="作品目录">Project index</h2>
+<ol>
+  <li><a class="entry" href="drawing.html">
+    <span class="num">Demo</span><span class="work" data-zh="鼠标绘画">Drawing with the mouse</span>
+    <span class="tool">p5.js</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week1.html">
+    <span class="num">Week 01</span><span class="work" data-zh="艺术家研究 · Funnysandwich">Artist study · Funnysandwich</span>
+    <span class="tool">Research</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week2/week2.html">
+    <span class="num">Week 02</span><span class="work" data-zh="运动练习">Motion studies</span>
+    <span class="tool">p5.js</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week3/week3.html">
+    <span class="num">Week 03</span><span class="work" data-zh="太阳系">Solar system</span>
+    <span class="tool">p5.js</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week4/week4.html">
+    <span class="num">Week 04</span><span class="work" data-zh="线条肖像">Line portrait</span>
+    <span class="tool">p5.js / SVG</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week5/week5.html">
+    <span class="num">Week 05</span><span class="work" data-zh="发间的星系">Galaxies in her hair</span>
+    <span class="tool">p5.js</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week6/week6.html">
+    <span class="num">Week 06</span><span class="work" data-zh="逐帧动画">Frame animation</span>
+    <span class="tool">p5.js</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week9/week9.html">
+    <span class="num">Week 09</span><span class="work" data-zh="虚拟形象">Avatar</span>
+    <span class="tool">ml5.js</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="week11/avatar-drums.html">
+    <span class="num">Week 11</span><span class="work" data-zh="虚拟形象鼓组">Avatar Drums</span>
+    <span class="tool">ml5.js / Tone.js</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+  <li><a class="entry" href="Final/project.html">
+    <span class="num">Final</span><span class="work" data-zh="Milky Way Disco">Milky Way Disco</span>
+    <span class="tool">Three.js / Audio</span><span class="arrow" aria-hidden="true">↗</span>
+  </a></li>
+</ol>
+</section>
+<footer><span>© 2026 Skyla Chen</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+</main>
+<script>
+const items = document.querySelectorAll('[data-zh]');
+items.forEach(el => el.dataset.en = el.textContent);
+document.querySelector('#language').onclick = () => {
+  const zh = document.documentElement.lang === 'en';
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  items.forEach(el => el.textContent = el.dataset[zh ? 'zh' : 'en']);
+};
 
-    </h1>
-    <p>Hello, I am Skyla!</p> 
-    <img src="My illustration work.jpg" style="width: 400px">
-    </a></p>
-    <p><a href="drawing.html">in-class-demo</a></p>
-
-    <p><a href="week1.html">week 1 homework</a></p>
-   <p><a href="week2/week2.html">week 2 homework</a></p>
-   <p><a href="week3/week3.html">week 3 homework</a></p>
-    <p><a href="week4/week4.html">week 4 homework</a></p>
-     <p><a href="week5/week5.html">week 5 homework</a></p>
-<p><a href="week6/week6.html">week 6 homework</a></p>
-<p><a href="week9/week9.html">week 9 homework</a></p>
-<p><a href="week11/avatar-drums.html">week 11 homework</a></p>
-
+// A static illustration for the journal. No microphone, network or WebGL required.
+const canvas = document.querySelector('#plate');
+function drawPlate(){
+  const d = Math.min(devicePixelRatio || 1,2);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w*d; canvas.height = h*d;
+  const c = canvas.getContext('2d');
+  c.scale(d,d);
+  let state=823;
+  const rand=()=> (state=Math.imul(1664525,state)+1013904223>>>0)/4294967296;
+  const tau = Math.PI*2;
+  function dot(x,y,size,color,alpha){
+    c.fillStyle=color; c.globalAlpha=alpha;
+    c.fillRect(x,y,size,size);
+  }
+  for(let i=0;i<1350;i++) dot(rand()*w,rand()*h,rand()+.3,'#c5d8ff',rand()*.58);
+  const R=Math.min(w*.47,h*1.75);
+  c.translate(w*.5,h*.50);c.rotate(-.155);
+  c.globalCompositeOperation='lighter';
+  for(let i=0;i<52000;i++){
+    const r=.055+rand()**1.38;
+    const angle=i%4*tau/4+4.8*r+(rand()+rand()-1)*(.35+.4*r)+(rand()<.28?rand()*tau:0);
+    const x=R*(r*Math.cos(angle)+(rand()+rand()-1)*r*.17);
+    const y=R*(r*Math.sin(angle)*.37+(rand()+rand()-1)*(.044+r*.065));
+    const col= r<.33 ? '#ffc392' : r<.54 ? '#d2d8ff' : '#779dff';
+    dot(x,y,.35+rand()**4*1.3,col,(.12+rand()*.7)*(1.05-r*.68));
+    if(i%1423===0){
+      const k=2+rand()*6;
+      c.fillStyle=col;c.globalAlpha=.65;c.fillRect(x-k,y,2*k,.6);c.fillRect(x,y-k,.6,2*k);dot(x-1,y-1,2,2,'white',1);
+    }
+  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
+  const r=R*.045;
+  c.fillStyle='#020306';c.strokeStyle='#ffe5b7';c.lineWidth=1.2;
+  c.beginPath();c.arc(0,0,r,0,tau);c.fill();c.stroke();
+  for(let i=0;i<16;i++){
+    c.beginPath();c.ellipse(0,0,r*(1.3+i*.12),r*(.21+i*.025),0,0,Math.PI);
+    c.globalAlpha=.9-i*.05;c.strokeStyle=i<5?'#fff4ce':'#ffb57e';c.stroke();
+  }
+}
+new ResizeObserver(drawPlate).observe(canvas);
+</script>
 </body>
+</html>

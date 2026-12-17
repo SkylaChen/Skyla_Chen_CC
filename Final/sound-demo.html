@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8">
+<title>声音识别示例</title>
+<style>body{background:#10131c;color:#eee;font:18px/1.7 system-ui;margin:8vw}button{font:inherit;padding:.25em 1em}meter{width:60%;display:block}</style>
+<h1>声音识别</h1>
+<button id="toggle">开始收音</button>
+<p id="message">请允许麦克风权限</p>
+<div id="levels"></div>
+<script type="module">
+import { createSound } from './sound.js';
+const button = document.querySelector('#toggle');
+const message = document.querySelector('#message');
+const sound = createSound({ onError: e => message.textContent = e.message });
+const labels = ['人声','吉他','重扫弦','低音','中音','高音'];
+const bars = labels.map(label => {
+  const meter = document.createElement('meter');
+  document.querySelector('#levels').append(label, meter);
+  return meter;
+});
+let running = false;
+function draw() {
+  if (!running) return;
+  const { voiceLevel, guitarLevel, strumLevel, bands } = sound.read();
+  [voiceLevel, guitarLevel, strumLevel, ...bands].forEach((v,i) => bars[i].value = v);
+  requestAnimationFrame(draw);
+}
+button.onclick = async () => {
+  button.disabled = true;
+  try {
+    if (running) {
+      running = false;
+      await sound.stop();
+      bars.forEach(bar => bar.value = 0);
+      message.textContent = '已停止';
+    } else {
+      message.textContent = '正在加载模型…';
+      await sound.start();
+      running = true;
+      message.textContent = '收音中';
+      draw();
+    }
+  } catch (e) { message.textContent = e.message; }
+  button.textContent = running ? '停止收音' : '开始收音';
+  button.disabled = false;
+};
+window.addEventListener('pagehide', () => sound.stop());
+</script></html>
