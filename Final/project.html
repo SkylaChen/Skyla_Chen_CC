@@ -1,138 +1,30 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Milky Way Disco — Skyla Chen · Creative Coding</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#171b23;--sub:#535c68;--rule:#cdd1d6;--blue:#254ec5}
-body{margin:0;background:#fafaf8;color:var(--ink);font:16px/1.65 "Helvetica Neue",Arial,"PingFang SC",sans-serif}
-main{width:min(1140px,89%);margin:auto}
-a,button{color:inherit;text-decoration:none}
-a:hover,button:hover{color:var(--blue)}
-button{font:inherit;background:none;border:0;cursor:pointer;padding:0}
-header,nav,footer,figcaption,.title{display:flex;align-items:center;justify-content:space-between;gap:20px}
-header{padding:23px 0;border-bottom:1px solid var(--ink);font-size:14px}
-nav{gap:26px}
-.brand{font-weight:600;display:flex;align-items:center;gap:10px}
-.label,figcaption,footer,.num{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.055em}
-.label,.num{color:var(--blue)}
-.title{align-items:end;margin:clamp(42px,6vw,80px) 0 32px}
-h1,h2,h3,p,figure{margin:0}
-h1{font:500 clamp(54px,8.4vw,112px)/1.05 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em;margin:12px 0 14px}
-.subtitle{color:var(--sub);font-size:clamp(16px,1.5vw,20px)}
-.launch{display:inline-flex;align-items:center;gap:28px;background:var(--ink);color:white;padding:12px 20px;white-space:nowrap;font-size:14px;margin-bottom:4px}
-.launch:hover{background:var(--blue);color:white}
-canvas{display:block;width:100%;height:clamp(270px,34vw,446px);background:#03050a}
-figcaption{color:var(--sub);margin:12px 0 55px;letter-spacing:0}
-section{border-top:1px solid var(--rule);display:grid;grid-template-columns:30% 1fr;gap:2%;padding:42px 0 56px;scroll-margin-top:8px}
-h2{font-size:26px;font-weight:500;letter-spacing:-.03em;line-height:1.3;margin-top:8px}
-h3{font-size:18px;font-weight:550}
-p{max-width:67ch;color:var(--sub)}
-p+p{margin-top:16px}
-.lead{font:normal clamp(22px,2.25vw,30px)/1.42 Georgia,"Songti SC",serif;color:var(--ink)}
-.row{display:grid;grid-template-columns:25% 1fr;gap:3%;padding:18px 0;border-bottom:1px solid var(--rule)}
-.row:first-child,article:first-child{padding-top:0}
-.row:last-child{border:0}
-article{padding:22px 0}
-article+article{border-top:1px solid var(--rule)}
-article p{margin-top:6px}
-article a,.links a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:20px;font-size:14px}
-footer{padding:22px 0 36px;border-top:1px solid var(--ink);color:var(--sub)}
-@media(max-width:720px){
-header,.title{flex-wrap:wrap}nav{gap:16px;font-size:13px}header{gap:12px}.title{margin-bottom:20px}
-section{display:block;padding:28px 0}h2{margin:4px 0 22px}.row{display:block}.row h3{margin-bottom:4px}
-figcaption{align-items:start;margin-bottom:34px;font-size:11px}figcaption span:last-child{text-align:right}
-}
-</style>
-</head>
-<body>
-<main id="top">
-<header>
-<a class="brand" href="../index.html">Skyla Chen</a>
-<nav><a href="#concept" data-zh="概念">Concept</a><a href="#sound" data-zh="声音映射">Sound</a><a href="#process" data-zh="创作过程">Process</a><button id="language" data-zh="English">中文</button></nav>
-</header>
-<div class="title">
-<div><div class="label">CREATIVE CODING &nbsp; / &nbsp; FINAL PROJECT</div>
-<h1>Milky Way Disco</h1>
-<p class="subtitle" data-zh="一座由歌声、吉他与鼓点共同驱动的三维星系。">A live galaxy for voice, guitar and drums.</p></div>
-<a class="launch" href="sketch3.html"><span data-zh="进入作品">Open project</span><span>↗</span></a>
-</div>
-<figure>
-<canvas id="plate" role="img" aria-label="Four spiral arms and a luminous core seen at an angle"></canvas>
-<figcaption><span data-zh="图 01　星系与吸积环 · 程序绘制示意图">Fig. 01　Galaxy and accretion disk · generative study</span><span>Skyla Chen / 2026</span></figcaption>
-</figure>
-<section id="concept">
-<div><span class="num">01</span><h2 data-zh="作品概念">Concept</h2></div>
-<div><p class="lead" data-zh="从轻拨一根弦到扫过六根弦，银河会怎样回应？">How does a galaxy respond to a single plucked string, then to a sweep across all six?</p>
-<p data-zh="我用不同的吉他演奏动作探索声音与运动的关系。轻拨低音弦，银河外缘微微起伏。弹奏分解和弦时，波动随每个音在不同区域交替出现。用力扫弦，整片星群向外散开，再慢慢回到旋臂中。">I explore the relationship between sound and motion through different guitar techniques. A gentle pluck on a bass string lifts the outer edge of the galaxy. As I pick through an arpeggio, successive notes set different regions in motion. A strong strum scatters the stars before they slowly settle back into the spiral arms.</p>
-<p data-zh="点击 Start audio，在 Guitar 中选择吉他收音设备。如需加入人声，可在 Voice 中选择耳机麦克风。右上角的 Play 可独立启动鼓组。建议佩戴耳机，减少鼓声串入麦克风。">Click Start audio and select a microphone under Guitar. For optional voice input, select a headset microphone under Voice. Press Play in the upper right to start the drums. Headphones help keep the drum track out of the microphones.</p></div>
-</section>
-<section id="sound">
-<div><span class="num">02</span><h2 data-zh="声音映射">Sound mapping</h2></div>
-<div>
-<div class="row"><h3 data-zh="人声">Voice</h3><p data-zh="音量控制亮星和十字星芒的强弱，音高改变冷暖。人声读数超过 40% 时，黑洞两端喷出粒子。">Volume controls the brightness of selected stars and their diffraction spikes. Pitch shifts the light from cool to warm. Above 40% on the voice meter, two jets emerge from the core.</p></div>
-<div class="row"><h3 data-zh="吉他">Guitar</h3><p data-zh="低、中、高三个音区分别带动外圈、中圈与内圈。重扫弦使星群向外散开，随后重新汇聚。">Low, middle and high notes move the outer, middle and inner regions respectively. A strong strum spreads the stars outward before they settle back into the spiral.</p></div>
-<div class="row"><h3 data-zh="节奏">Rhythm</h3><p data-zh="五颗行星对应五种鼓声。底鼓触发太阳边缘的脉冲，四拍节奏也让吸积环随之明暗变化。">Five planets play five drum voices. The kick draws a pulse around the sun, while the four-beat pattern lights the accretion disk.</p></div>
-<div class="row"><h3 data-zh="镜头">Camera</h3><p data-zh="吉他的音区和力度影响环绕方向与速度。歌声的音高引导镜头升降，让观众看见银河盘面的两侧。">Guitar register and intensity steer the orbit and its speed. Vocal pitch shifts the camera’s elevation, revealing both sides of the disk.</p></div>
-</div>
-</section>
-<section id="process">
-<div><span class="num">03</span><h2 data-zh="创作过程">Process</h2></div>
-<div>
-<article><h3><a href="Final.html" data-zh="Sketch 01　星系分裂 ↗">Sketch 01　Galaxy splitting ↗</a></h3>
-<p data-zh="从重扫弦开始实验。琴弦响起时，星群分成几股，交错运动；声音变轻时，再汇入旋臂。">I started with a strong strum. Stars split into streams, cross paths and rejoin the spiral as the sound fades.</p></article>
-<article><h3><a href="sketch2.html" data-zh="Sketch 02　太阳系节拍器 ↗">Sketch 02　Solar drum machine ↗</a></h3>
-<p data-zh="我把节奏画成行星公转。发声时，行星跟着鼓点向前跳动。静音时，它恢复匀速公转。">I mapped rhythm to orbital motion. Each drum hit moves a planet forward in steps. Muting the track returns it to a smooth orbit.</p></article>
-<article><h3><a href="sketch3.html" data-zh="Sketch 03　弹唱与光回声 ↗">Sketch 03　Light echoes ↗</a></h3>
-<p data-zh="最初，人声和吉他都让星系起伏，弹唱时很难分清。我试过额外生成蝴蝶状星云，最后决定让歌声点亮银河中已有的星星，把运动留给吉他。">At first both inputs made the galaxy ripple. During a duet of voice and guitar, I could barely tell them apart. I tried adding a butterfly-shaped nebula, then chose to let the voice illuminate existing stars while the guitar moves them.</p></article>
-<!-- 在这里继续添加新的 article，记录下一次实验。 -->
-</div>
-</section>
-<section id="tools">
-<div><span class="num">04</span><h2 data-zh="技术与资料">Tools &amp; files</h2></div>
-<div><p data-zh="Three.js 和 GLSL 绘制 72,000 颗银河星点。p5.js 与 Tone.js 运行鼓组。Web Audio API 采集声音，YAMNet 辅助分类。两支麦克风仍可能互相串音，尤其是在同时弹唱时。">Three.js and GLSL render 72,000 galaxy stars. The drum machine uses p5.js and Tone.js. The Web Audio API captures sound and YAMNet helps classify it. Microphone bleed can still affect recognition during live performance.</p>
-<div class="links"><a href="sound-demo.html" data-zh="声音识别演示 ↗">Audio demo ↗</a><a href="sound-guide.md" data-zh="中文使用说明 ↗">Guide (中文) ↗</a><a href="sound-kit.zip" download data-zh="下载声音工具包 ↓">Sound kit ↓</a></div></div>
-</section>
-<section id="related">
-<div><span class="num">05</span><h2 data-zh="相关项目">Related project</h2></div>
-<div><article>
-<h3><a href="https://skylachen.github.io/xiaohei-tutorial-en/" target="_blank" rel="noopener noreferrer" data-zh="交互式望远镜教程（英文版） ↗">Interactive Telescope Tutorial ↗</a></h3>
-<p data-zh="通过 16 节交互式三维课程，学习如何组装星达 150/750 牛顿式反射望远镜、调节赤道仪平衡并对准北天极。">Explore 16 interactive 3D lessons in English. Learn to assemble a Sky-Watcher 150/750 Newtonian telescope, balance the equatorial mount and align it with the north celestial pole.</p>
-</article></div>
-</section>
-<footer><span>© 2026 Skyla Chen</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
-</main>
-<script>
-const items = document.querySelectorAll('[data-zh]');
-items.forEach(el => el.dataset.en = el.textContent);
-document.querySelector('#language').onclick = () => {
-  const zh = document.documentElement.lang === 'en';
-  document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  items.forEach(el => el.textContent = el.dataset[zh ? 'zh' : 'en']);
-};
-
-// A static illustration for the journal. No microphone, network or WebGL required.
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Milky Way Disco — Skyla Chen · Creative Coding</title><style>
+*{box-sizing:border-box}:root{--ink:#171b23;--sub:#535c68;--rule:#cdd1d6;--blue:#254ec5}body{margin:0;background:#fafaf8;color:var(--ink);font:16px/1.65 "Helvetica Neue",Arial,"PingFang SC",sans-serif}main{width:min(1140px,89%);margin:auto}a,button{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--blue)}button{font:inherit;background:none;border:0;cursor:pointer;padding:0}header,nav,footer,figcaption,.title{display:flex;align-items:center;justify-content:space-between;gap:20px}header{padding:23px 0;border-bottom:1px solid var(--ink);font-size:14px}nav{gap:26px}.brand{font-weight:600;display:flex;align-items:center;gap:10px}.label,figcaption,footer,.num{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.055em}.label,.num{color:var(--blue)}.title{align-items:end;margin:clamp(42px,6vw,80px) 0 32px}h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(54px,8.4vw,112px)/1.05 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em;margin:12px 0 14px}.subtitle{color:var(--sub);font-size:clamp(16px,1.5vw,20px)}.launch{display:inline-flex;align-items:center;gap:28px;background:var(--ink);color:white;padding:12px 20px;white-space:nowrap;font-size:14px;margin-bottom:4px}.launch:hover{background:var(--blue);color:white}canvas{display:block;width:100%;height:clamp(270px,34vw,446px);background:#03050a}figcaption{color:var(--sub);margin:12px 0 55px;letter-spacing:0}section{border-top:1px solid var(--rule);display:grid;grid-template-columns:30% 1fr;gap:2%;padding:42px 0 56px;scroll-margin-top:8px}h2{font-size:26px;font-weight:500;letter-spacing:-.03em;line-height:1.3;margin-top:8px}h3{font-size:18px;font-weight:550}p{max-width:67ch;color:var(--sub)}p+p{margin-top:16px}.lead{font:normal clamp(22px,2.25vw,30px)/1.42 Georgia,"Songti SC",serif;color:var(--ink)}.row{display:grid;grid-template-columns:25% 1fr;gap:3%;padding:18px 0;border-bottom:1px solid var(--rule)}.row:first-child{padding-top:0}.row:last-child{border:0}.links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:20px;font-size:14px}.links a{color:var(--blue);text-decoration:underline;text-underline-offset:4px}footer{padding:22px 0 36px;border-top:1px solid var(--ink);color:var(--sub)}@media(max-width:720px){header,.title{flex-wrap:wrap}nav{gap:16px;font-size:13px;flex-wrap:wrap}header{gap:12px}.title{margin-bottom:20px}section{display:block;padding:28px 0}h2{margin:4px 0 22px}.row{display:block}.row h3{margin-bottom:4px}figcaption{align-items:start;margin-bottom:34px;font-size:11px}figcaption span:last-child{text-align:right}}
+</style></head><body><main id="top"><header><a class="brand" href="../index.html">Skyla Chen</a><nav><a href="#concept" data-zh="灵感">Inspiration</a><a href="#process" data-zh="迭代">Iterations</a><a href="#sound" data-zh="声音映射">Sound</a><a href="#live" data-zh="演示">Demo</a><button id="language" data-zh="English">中文</button></nav></header><div class="title"><div><div class="label">CREATIVE CODING &nbsp; / &nbsp; FINAL PROJECT</div><h1>Milky Way Disco</h1><p class="subtitle" data-zh="一个由现场音乐驱动的交互式宇宙。">An interactive universe driven by live music.</p></div><a class="launch" href="sketch3.html"><span data-zh="进入作品">Open project</span><span>↗</span></a></div><figure><canvas id="plate" role="img" aria-label="Four spiral arms and a luminous core seen at an angle"></canvas><figcaption><span data-zh="图 01　星系与吸积环 · 程序绘制示意图">Fig. 01　Galaxy and accretion disk · generative study</span><span>Skyla Chen / 2026</span></figcaption></figure>
+<section id="concept"><div><span class="num">01</span><h2  data-zh="创作灵感">Inspiration</h2></div><div><p class="lead" data-zh="如果我们可以像演奏乐器一样演奏一个星系呢？">What if we could play a galaxy like a musical instrument?</p><p  data-zh="这个项目的灵感来自术力口歌曲《太阳系Disco》。我热爱天文学，也喜欢弹吉他和唱歌。我希望将这些兴趣结合起来，探索音乐如何塑造一个虚拟宇宙。">This project was inspired by the Vocaloid song Solar System Disco. I love astronomy, and I enjoy playing guitar and singing. For my final project, I wanted to bring these interests together and explore how music could shape a virtual universe.</p></div></section>
+<section id="process"><div><span class="num">02</span><h2  data-zh="第一次迭代：从绘画到声音">Iteration I — From drawing to sound</h2></div><div><p  data-zh="项目的雏形是一个简单的旋转星系。在 Pen Plotter 作业中，我为初音未来画上了星系形状的双马尾。">The project began with a simple rotating galaxy. During the Pen Plotter assignment, I gave my Hatsune Miku drawing galaxy-shaped twin tails.</p><p  data-zh="后来，我制作了一个响应声音的二维星系。大小随音量变化，颜色随音高变化：低音对应冷色，高音对应暖色。">Later, I created a 2D galaxy that responded to sound. Its size changed with volume, while its color changed with pitch: low notes produced cooler colors, and high notes produced warmer colors.</p></div></section>
+<section id="iteration2"><div><span class="num">03</span><h2  data-zh="第二次迭代：星系的分裂与重聚">Iteration II — Galaxy splitting</h2></div><div><p  data-zh="我希望获得更华丽的视觉效果，尝试结合复合频率成分与较大音量来识别重扫弦。重扫弦使恒星散开、分裂成星流，然后逐渐恢复原本的旋臂结构。">I wanted a more dramatic visual experience. I experimented with detecting strong guitar strums using multiple frequency components and high volume. A strong strum caused the stars to scatter and split into streams before gradually returning to their original spiral structure.</p><div class="links"><a href="Final.html" data-zh="查看星系分裂 Sketch ↗">Open galaxy splitting sketch ↗</a></div></div></section>
+<section id="recognition"><div><span class="num">04</span><h2  data-zh="技术难点：区分人声与吉他声">Technical challenge — Voice vs. guitar</h2></div><div><p  data-zh="最大的挑战是区分歌声与吉他声。我尝试了频率与音量分析，也试过双麦克风。但由于弹唱时吉他离身体很近，两支麦克风都会捕捉到两种声音。">The biggest challenge was distinguishing my singing from my guitar playing. I experimented with frequency and volume analysis and tried using two microphones. However, because I hold the guitar close to my body while singing, both microphones picked up both sounds.</p><p  data-zh="后来我发现了声音分类机器学习模型 YAMNet。我将模型分类分数与频率分析结合，反复调整人声、吉他与重扫弦的阈值、灵敏度和增益。">I then discovered YAMNet, a machine learning model for audio classification. I combined its classification scores with frequency analysis and repeatedly adjusted the thresholds, sensitivity and gain for vocals, guitar and strong strums.</p><p  data-zh="经过大量调试，我实现了人声和吉他的不同视觉反馈，并封装了可复用的声音识别模块。系统对声音进行分类，而非分离音轨，因此麦克风串音仍可能影响识别。">After extensive testing, I was able to give vocals and guitar different visual responses and build a reusable audio recognition module. The system classifies sounds rather than separating audio tracks, so microphone bleed can still affect the results.</p><div class="links"><a href="sound-demo.html" data-zh="声音识别演示 ↗">Audio recognition demo ↗</a><a href="sound-guide.md" data-zh="声音模块说明 ↗">Audio module guide ↗</a><a href="sound-kit.zip" data-zh="声音工具包 ↓">Sound kit ↓</a></div></div></section>
+<section id="iteration3"><div><span class="num">05</span><h2  data-zh="第三次迭代：进入三维空间">Iteration III — Into 3D space</h2></div><div><p  data-zh="我使用 Three.js 从二维进入三维，增强动感、纵深感与空间感，并尝试了多种由吉他和人声分别控制的视觉效果，包括蝴蝶状星云。">I moved from 2D to 3D with Three.js to create a stronger sense of movement, depth and space. I experimented with several visual effects for guitar and vocals, including a butterfly-shaped nebula.</p><p  data-zh="最终版本中，吉他赋予星系运动，歌声赋予星系光芒。场景包含 72,000 颗星点，以及以类星体为灵感的发光核心。">In the final version, the guitar gives the galaxy motion, while the voice gives it light. The scene contains 72,000 stars and a luminous, quasar-inspired core.</p><div class="links"><a href="sketch3.html" data-zh="进入三维星系 ↗">Open the 3D galaxy ↗</a></div></div></section>
+<section id="sound"><div><span class="num">06</span><h2  data-zh="声音映射">Sound mapping</h2></div><div><div class="row"><h3  data-zh="吉他">Guitar</h3><p  data-zh="低、中、高音区分别带动星系外圈、中圈和内圈。重扫弦使恒星散开，随后重新汇聚。">Low, middle and high notes move the outer, middle and inner regions of the galaxy. Strong strums scatter the stars before they settle back into the spiral.</p></div><div class="row"><h3  data-zh="人声">Voice</h3><p  data-zh="人声音量控制部分巨星亮度与十字星芒。音高改变冷暖色彩，较强人声触发核心的双向光粒子喷流。">Vocal volume controls the brightness and diffraction spikes of selected giant stars. Pitch changes their colors, and strong vocals trigger two jets of light particles from the central core.</p></div><div class="row"><h3  data-zh="镜头">Camera</h3><p  data-zh="吉他音区与力度影响镜头环绕方向与速度。人声音高引导镜头升降。">Guitar register and intensity steer the camera orbit and speed. Vocal pitch shifts its elevation.</p></div></div></section>
+<section id="rhythm"><div><span class="num">07</span><h2  data-zh="太阳系鼓机">Solar system drum machine</h2></div><div><p  data-zh="我将之前非常喜欢的太阳系 Sketch 与鼓机结合。五颗行星对应五种鼓声，用户可以自定义鼓组节奏，为现场弹唱提供伴奏。">I revisited one of my favorite sketches from earlier this semester — the solar system — and combined it with a drum machine. Five planets correspond to five drum sounds. Users can customize each drum pattern to accompany live guitar playing and singing.</p><p  data-zh="鼓点带动行星公转。底鼓触发太阳边缘脉冲，四拍节奏让星系吸积环随之明暗变化。">Each drum hit drives orbital motion. The kick triggers a pulse around the sun, while the four-beat pattern lights up the galaxy’s accretion disk.</p><div class="links"><a href="sketch2.html" data-zh="进入太阳系鼓机 ↗">Open the solar drum machine ↗</a></div></div></section>
+<section id="live"><div><span class="num">08</span><h2  data-zh="现场演奏">Live performance</h2></div><div><p class="lead" data-zh="让我们一起演奏宇宙。">Let’s play the universe.</p><p  data-zh="点击 Start audio 并选择吉他麦克风。如需加入人声，选择人声麦克风。点击 Play 启动鼓组。建议佩戴耳机以减少串音。">Click Start audio and select the guitar microphone. To add vocals, select a voice microphone. Press Play to start the drums. Headphones help reduce microphone bleed.</p><div style="margin-top:20px"><a class="launch" href="sketch3.html"><span  data-zh="进入作品">Launch project</span><span>↗</span></a></div></div></section>
+<section id="tools"><div><span class="num">09</span><h2  data-zh="技术与资料">Tools &amp; files</h2></div><div><p  data-zh="Three.js 和 GLSL 渲染星系，p5.js 和 Tone.js 实现鼓机，Web Audio API 采集声音，YAMNet 辅助分类。">Three.js and GLSL render the galaxy. p5.js and Tone.js power the drum machine. The Web Audio API captures sound, and YAMNet assists with audio classification.</p><div class="links"><a href="sound-demo.html" data-zh="声音识别演示 ↗">Audio demo ↗</a><a href="sound-guide.md" data-zh="使用说明 ↗">Guide ↗</a><a href="sound-kit.zip" data-zh="声音工具包 ↓">Sound kit ↓</a><a href="https://github.com/SkylaChen/Skyla_Chen_CC/tree/main/Final" data-zh="源代码 ↗">Source code ↗</a></div></div></section>
+<section id="related"><div><span class="num">10</span><h2  data-zh="额外项目">Bonus project</h2></div><div><h3  data-zh="交互式牛顿反射式望远镜教程">Interactive Newtonian Telescope Tutorial</h3><p  data-zh="作为额外实验，我与本科天文社的朋友合作制作交互式三维牛顿反射式望远镜使用教程。在 Astra 6.3 的帮助下，我们利用两人的五小时额度探索 Vibe Coding 在交互式科学传播中的可能性。">As an additional experiment, I collaborated with a friend from my undergraduate astronomy club to create an interactive 3D tutorial on how to use a Newtonian reflector telescope. With the help of Astra 6.3 and our two five-hour usage quotas, we explored how vibe coding could support interactive science communication.</p><p  data-zh="教程包含16节交互式课程，介绍如何组装星达150/750牛顿反射式望远镜、调节赤道仪平衡并对准北天极。">The tutorial contains 16 interactive lessons on assembling a Sky-Watcher 150/750 Newtonian telescope, balancing the equatorial mount and aligning it with the north celestial pole.</p><div class="links"><a href="https://skylachen.github.io/xiaohei-tutorial-en/" data-zh="打开望远镜教程 ↗">Open telescope tutorial ↗</a></div></div></section>
+<footer><span>© 2026 Skyla Chen</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer></main><script>
+const items = document.querySelectorAll('[data-zh]');items.forEach(el => el.dataset.en = el.textContent);document.querySelector('#language').onclick = () => {const zh = document.documentElement.lang === 'en';document.documentElement.lang = zh ? 'zh-CN' : 'en';items.forEach(el => el.textContent = el.dataset[zh ? 'zh' : 'en']);};
 const canvas = document.querySelector('#plate');
 function drawPlate(){
   const d = Math.min(devicePixelRatio || 1,2);
   const w = canvas.clientWidth, h = canvas.clientHeight;
   canvas.width = w*d; canvas.height = h*d;
-  const c = canvas.getContext('2d');
-  c.scale(d,d);
+  const c = canvas.getContext('2d'); c.scale(d,d);
   let state=823;
   const rand=()=> (state=Math.imul(1664525,state)+1013904223>>>0)/4294967296;
   const tau = Math.PI*2;
-  function dot(x,y,size,color,alpha){
-    c.fillStyle=color; c.globalAlpha=alpha;
-    c.fillRect(x,y,size,size);
-  }
+  function dot(x,y,size,color,alpha){c.fillStyle=color; c.globalAlpha=alpha;c.fillRect(x,y,size,size);}
   for(let i=0;i<1350;i++) dot(rand()*w,rand()*h,rand()+.3,'#c5d8ff',rand()*.58);
-  const R=Math.min(w*.505,h*1.35);
-  c.translate(w*.5,h*.50);c.rotate(-.214);
-  c.globalCompositeOperation='lighter';
+  const R=Math.min(w*.505,h*1.35);c.translate(w*.5,h*.50);c.rotate(-.214);c.globalCompositeOperation='lighter';
   for(let i=0;i<52000;i++){
     const r=.055+rand()**1.38;
     const angle=i%4*tau/4+4.8*r+(rand()+rand()-1)*(.35+.4*r)+(rand()<.28?rand()*tau:0);
@@ -140,20 +32,11 @@ function drawPlate(){
     const y=R*(r*Math.sin(angle)*.37+(rand()+rand()-1)*(.044+r*.065));
     const col= r<.33 ? '#ffc392' : r<.54 ? '#d2d8ff' : '#779dff';
     dot(x,y,.35+rand()**4*1.3,col,(.12+rand()*.7)*(1.05-r*.68));
-    if(i%1423===0){
-      const k=2+rand()*6;
-      dot(x-k,y,2*k,.6,col,.65);dot(x,y-k,.6,2*k,col,.65);dot(x-1,y-1,2,2,'white',1);
-    }
+    if(i%1423===0){const k=2+rand()*6;dot(x-k,y,2*k,.6,col,.65);dot(x,y-k,.6,2*k,col,.65);dot(x-1,y-1,2,2,'white',1);}
   }
-  c.globalAlpha=1;c.globalCompositeOperation='source-over';
-  const r=R*.045;
-  c.fillStyle='#020306';c.strokeStyle='#ffe5b7';c.lineWidth=1.2;
-  c.beginPath();c.arc(0,0,r,0,tau);c.fill();c.stroke();
-  for(let i=0;i<16;i++){
-    c.beginPath();c.ellipse(0,0,r*(1.3+i*.12),r*(.21+i*.025),0,0,Math.PI);
-    c.globalAlpha=.9-i*.05;c.strokeStyle=i<5?'#fff4ce':'#ffb57e';c.stroke();
-  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';const r=R*.045;
+  c.fillStyle='#020306';c.strokeStyle='#ffe5b7';c.lineWidth=1.2;c.beginPath();c.arc(0,0,r,0,tau);c.fill();c.stroke();
+  for(let i=0;i<16;i++){c.beginPath();c.ellipse(0,0,r*(1.3+i*.12),r*(.21+i*.025),0,0,Math.PI);c.globalAlpha=.9-i*.05;c.strokeStyle=i<5?'#fff4ce':'#ffb57e';c.stroke();}
 }
 new ResizeObserver(drawPlate).observe(canvas);
-</script>
-</html>
+</script></body></html>
